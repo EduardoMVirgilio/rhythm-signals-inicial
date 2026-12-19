@@ -120,7 +120,7 @@ export function setMetronomeEnabled(enabled) {
   metronomeOn = enabled;
 }
 
-function startLoop(id, getBeats) {
+function startLoop(id, getBeats, { sequenceHands = false } = {}) {
   if (playing === id) {
     stopPlayback();
     return;
@@ -137,15 +137,25 @@ function startLoop(id, getBeats) {
   const tick = () => {
     if (playing !== id) return;
     const { h1, h2 } = getBeats();
-    const beat = Math.floor(step / 4) % h1.length;
-    const subdivision = step % 4;
+    const stepsPerHand = h1.length * 4;
+    const sequentialHands = Boolean(sequenceHands && h2);
+    const hand =
+      sequentialHands && Math.floor(step / stepsPerHand) % 2 === 1 ? 2 : 1;
+    const handStep = sequentialHands ? step % stepsPerHand : step;
+    const beat = Math.floor(handStep / 4) % h1.length;
+    const subdivision = handStep % 4;
 
     if (subdivision === 0) playMetronomeClick(beat === 0);
-    if (h1[beat][subdivision]) playHit(1, subdivision === 0);
-    if (h2 && h2[beat] && h2[beat][subdivision]) playHit(2, subdivision === 0);
-    paint(id, beat, subdivision);
+    if (sequentialHands) {
+      const pattern = hand === 1 ? h1[beat] : h2[beat];
+      if (pattern && pattern[subdivision]) playHit(hand, subdivision === 0);
+    } else {
+      if (h1[beat][subdivision]) playHit(1, subdivision === 0);
+      if (h2 && h2[beat] && h2[beat][subdivision]) playHit(2, subdivision === 0);
+    }
+    paint(id, beat, subdivision, sequentialHands ? hand : null);
 
-    step = (step + 1) % (h1.length * 4);
+    step = (step + 1) % (stepsPerHand * (sequentialHands ? 2 : 1));
     next += 60000 / +$("#bpm").value / 4;
     timer = setTimeout(tick, Math.max(0, next - performance.now()));
   };
@@ -214,16 +224,24 @@ function renderRoutines() {
   });
 }
 
-function paint(id, beat, subdivision) {
+function paint(id, beat, subdivision, activeHand = null) {
   if (id.startsWith("cell-")) {
     const cell = CELLS.find((item) => `cell-${item.id}` === id);
     $(`#hand-${id}`).innerHTML = handSVG(cell.pattern, subdivision);
   } else if (id === "lab") {
     $$("#labPads1 .pad").forEach((pad, index) =>
-      pad.classList.toggle("now", index === subdivision),
+      pad.classList.toggle(
+        "now",
+        index === subdivision && (activeHand === null || activeHand === 1),
+      ),
     );
     $$("#labPads2 .pad").forEach((pad, index) =>
-      pad.classList.toggle("now", labTwoHands && index === subdivision),
+      pad.classList.toggle(
+        "now",
+        labTwoHands &&
+          index === subdivision &&
+          (activeHand === null || activeHand === 2),
+      ),
     );
   } else {
     const routine = ROUTINES.find((item) => item.id === id);
@@ -309,7 +327,7 @@ export function initFingerReader() {
     startLoop("lab", () => ({
       h1: [lab1],
       h2: labTwoHands ? [lab2] : null,
-    })),
+    }), { sequenceHands: true }),
   );
 
   renderLab();
