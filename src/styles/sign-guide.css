@@ -1,0 +1,44 @@
+/* Sign guide cards and empty state */
+.sign {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sign header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+.sign .num {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sign h3 { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.sign figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px 8px;
+  background: var(--mist);
+}
+.sign-svg { width: 100%; max-width: 140px; height: 64px; }
+.sign figcaption { margin-top: 4px; text-align: center; font-size: 12px; color: var(--muted); }
+.sign .body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.sign .body h4 { margin: 0 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.sign .body p { font-size: 13.5px; color: var(--ink); }
+.sign .body div + div {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.sign .body div + div p { color: var(--text); }
+.empty { padding: 72px 0; text-align: center; color: var(--muted); }
+.empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 17px; }

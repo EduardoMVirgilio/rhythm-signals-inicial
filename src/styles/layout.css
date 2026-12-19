@@ -1,0 +1,106 @@
+/* Shared page structure and sticky header */
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+main { padding-bottom: 72px; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 58px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+.brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.tabs { display: flex; gap: 2px; }
+.tab {
+  border: 0;
+  background: none;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--mist);
+  font-weight: 600;
+}
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctl { display: flex; align-items: center; gap: 8px; }
+
+.intro { padding: 56px 0 8px; }
+.intro h1 {
+  max-width: 20ch;
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.intro .lead {
+  max-width: 58ch;
+  margin-top: 14px;
+  font-size: 17px;
+  color: var(--text);
+}
+.sec { margin-top: 56px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-head h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.sec-head p { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.sec-head .count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.card.playing {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}

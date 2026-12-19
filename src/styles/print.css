@@ -1,0 +1,36 @@
+/* A4 print layout */
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  body {
+    font-size: 9.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print, .bar, footer { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .intro { padding-top: 0; }
+  .intro h1 { font-size: 26pt; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card, .step { break-inside: avoid; box-shadow: none !important; border-color: #cbd5e1; }
+  .sec { margin-top: 0; }
+  #p-senas .intro { break-after: page; }
+  #guide .sec + .sec, #p-lectura .sec { break-before: page; }
+  #p-lectura .read { margin-bottom: 8mm; }
+  .sign-svg { height: 42px; }
+  .sign header { padding: 7px 10px; gap: 7px; }
+  .sign h3 { font-size: 9.5pt; }
+  .sign figure { padding: 5px 8px 4px; }
+  .sign figcaption { margin-top: 2px; font-size: 7pt; }
+  .sign .body { gap: 6px; padding: 8px 10px 9px; }
+  .sign .body div + div { padding-top: 6px; }
+  .sign .body h4 { font-size: 7.5pt; }
+  .sign .body p { font-size: 8pt; line-height: 1.4; }
+  .sec-head { margin-bottom: 10px; padding-bottom: 8px; }
+  .cell .hand { width: 64px; }
+  .cell .row { gap: 8px; padding: 8px 10px 10px; }
+  .cell header { padding: 8px 10px 0; font-size: 9.5pt; }
+  .cell .use { font-size: 8pt; }
+  .routine header { padding: 8px 12px; }
+  .routine .body { padding: 10px 12px; }
+  .beat .hand { width: 58px; }
+}

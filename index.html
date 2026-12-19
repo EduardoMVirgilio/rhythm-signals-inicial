@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ritmo con Señas | Inicial</title>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <header class="bar no-print">
+    <div class="wrap">
+      <span class="brand">Ritmo con Señas</span>
+      <nav class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tab" role="tab" data-tab="senas" id="t-senas" aria-controls="p-senas" aria-selected="true" tabindex="0">Señas</button>
+        <button class="tab" role="tab" data-tab="lectura" id="t-lectura" aria-controls="p-lectura" aria-selected="false" tabindex="-1">Lectura</button>
+      </nav>
+
+      <div class="actions">
+        <div class="ctl" id="ctl-senas">
+          <label class="search">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="q" class="field" type="search" placeholder="Buscar seña"
+              aria-label="Buscar seña por número, nombre o acción">
+          </label>
+        </div>
+
+        <div class="ctl" id="ctl-lectura" hidden>
+          <label class="bpm">BPM
+            <input id="bpm" type="range" min="50" max="140" value="85" aria-describedby="bpmDescription">
+            <output id="bpmOut" for="bpm" aria-live="polite">85</output>
+            <span id="bpmDescription" class="sr-only">Pulsos por minuto</span>
+          </label>
+          <select id="sound" class="field" aria-label="Sonido">
+            <option value="clave">Clave</option>
+            <option value="conga">Conga</option>
+            <option value="beep">Pulso</option>
+          </select>
+          <button id="metro" class="btn" type="button" aria-pressed="true"><i class="dot"></i>Metrónomo</button>
+          <button id="stopBtn" class="btn primary" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>Detener
+          </button>
+        </div>
+
+        <button id="printBtn" class="btn icon" type="button" aria-label="Imprimir o guardar como PDF"
+          title="Imprimir / PDF">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="contenido" tabindex="-1">
+
+    <!-- ============ SEÑAS ============ -->
+    <div id="p-senas" role="tabpanel" aria-labelledby="t-senas" tabindex="0">
+      <section class="intro">
+        <h1>Guía visual para improvisar en grupo</h1>
+        <p class="lead">Buscá la acción que necesitás, mirá el dibujo y leé qué movimiento hacer y qué indica a los
+          músicos. Son 51 señas, con la numeración original.</p>
+
+        <div class="steps">
+          <div class="step">
+            <h3><i style="background:#f59e0b"></i>Preparar</h3>
+            <p>Mostrá una seña para anticipar lo que viene. El grupo sigue tocando lo actual.</p>
+          </div>
+          <div class="step">
+            <h3><i style="background:#10b981"></i>Entrar</h3>
+            <p>Dá la señal clara y decidida para que empiecen a hacer lo indicado.</p>
+          </div>
+          <div class="step">
+            <h3><i style="background:#e11d48"></i>Cortar</h3>
+            <p>Indicá que dejen de tocar. Si el corte es inmediato, paran en ese momento.</p>
+          </div>
+        </div>
+        <p class="rule">Si mostrás una seña como preparación, esperá a dar la entrada antes de que el grupo empiece.</p>
+
+        <div class="chips no-print" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      </section>
+
+      <div id="guide"></div>
+      <div id="empty" class="empty" role="status" hidden><strong>No se encontraron señas</strong>Probá con un número (01, 24) o una
+        palabra (volumen, pulso, solo).</div>
+    </div>
+
+    <!-- ============ LECTURA 4/4 ============ -->
+    <div id="p-lectura" role="tabpanel" aria-labelledby="t-lectura" tabindex="0" hidden>
+      <section class="intro">
+        <div class="read">
+          <div>
+            <h1>Lectura rítmica en 4/4</h1>
+            <p class="lead">Cada dedo extendido es una semicorchea dentro de un pulso de negra. El pulgar queda siempre
+              recogido. Tocá Reproducir en cualquier tarjeta para escucharla en bucle y ver cada dedo iluminarse.</p>
+            <div class="legend">
+              <div><b><span class="ph">1</span> Índice</b>Tierra</div>
+              <div><b><span class="ph">e</span> Mayor</b>2ª semicorchea</div>
+              <div><b><span class="ph">y</span> Anular</b>Contratiempo</div>
+              <div><b><span class="ph">a</span> Meñique</b>4ª semicorchea</div>
+            </div>
+          </div>
+          <div class="ref">
+            <div class="hand" id="refHand"></div>
+            <p>Palma al frente, pulgar guardado</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec no-print">
+        <div class="card lab">
+          <div class="lab-top">
+            <div>
+              <h2>Laboratorio</h2>
+              <p>Activá los golpes de cada mano y escuchá tu combinación.</p>
+            </div>
+            <div class="lab-ctl">
+              <div class="seg" role="group" aria-label="Cantidad de manos">
+                <button type="button" id="mode1" aria-pressed="false">1 mano</button>
+                <button type="button" id="mode2" aria-pressed="true">2 manos</button>
+              </div>
+              <button class="btn primary" type="button" data-play="lab" id="labPlay"></button>
+            </div>
+          </div>
+          <div class="lab-hands">
+            <div class="lab-hand h1">
+              <header>Mano 1 <span class="mono" id="labTxt1"></span></header>
+              <div class="steps4" id="labPads1"></div>
+            </div>
+            <div class="lab-hand h2" id="labHand2">
+              <header>Mano 2 <span class="mono" id="labTxt2"></span></header>
+              <div class="steps4" id="labPads2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head">
+          <div>
+            <h2>Células de una mano</h2>
+            <p>Las 12 combinaciones fundamentales para improvisar y leer en clave afrolatina.</p>
+          </div>
+          <span class="count">12 células</span>
+        </div>
+        <div class="grid" id="cells"></div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head">
+          <div>
+            <h2>Rutinas de compás completo</h2>
+            <p>Secuencias de 4 tiempos con una y dos manos.</p>
+          </div>
+          <span class="count">6 rutinas</span>
+        </div>
+        <div class="routines" id="routines"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <div id="playbackStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <footer class="no-print">Audio generado en el navegador con Web Audio API, sin archivos externos.</footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
