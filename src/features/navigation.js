@@ -1,8 +1,34 @@
 import { setMetronomeEnabled, stopPlayback } from "./finger-reader.js";
 import { $, $$ } from "../utils/dom.js";
 
+const BPM_MIN = 50;
+const BPM_MAX = 140;
+const BPM_STEP = 1;
+const TEMPO_MARKINGS = [
+  { max: 59, name: "Lento" },
+  { max: 65, name: "Larghetto" },
+  { max: 75, name: "Adagio" },
+  { max: 107, name: "Andante" },
+  { max: 119, name: "Moderato" },
+  { max: 140, name: "Allegro" },
+];
+
 // Navigation is the compatibility boundary for hash links and global actions.
 let metronomeOn = true;
+
+function updateBpmControl(value) {
+  const bpm = Number(value);
+  if (!Number.isInteger(bpm) || bpm < BPM_MIN || bpm > BPM_MAX) {
+    throw new RangeError(`BPM fuera del rango previsto: ${value}`);
+  }
+  const marking = TEMPO_MARKINGS.find(({ max }) => bpm <= max);
+  if (!marking) throw new RangeError(`BPM sin una indicación de tempo: ${value}`);
+
+  $("#bpmValue").textContent = String(bpm);
+  $("#bpmTempo").textContent = marking.name;
+  $("#bpmDown").disabled = bpm === BPM_MIN;
+  $("#bpmUp").disabled = bpm === BPM_MAX;
+}
 
 export function showTab(name) {
   if (name === "dedos") name = "lectura";
@@ -22,13 +48,14 @@ export function showTab(name) {
 }
 
 export function initNavigation() {
-  $("#bpm").addEventListener("input", (event) => {
-    $("#bpmOut").textContent = event.target.value;
-    event.target.setAttribute(
-      "aria-valuetext",
-      `${event.target.value} pulsos por minuto`,
-    );
-  });
+  const adjustBpm = (amount) => {
+    const currentBpm = Number($("#bpmValue").textContent);
+    const nextBpm = Math.max(BPM_MIN, Math.min(BPM_MAX, currentBpm + amount));
+    updateBpmControl(nextBpm);
+  };
+  $("#bpmDown").addEventListener("click", () => adjustBpm(-BPM_STEP));
+  $("#bpmUp").addEventListener("click", () => adjustBpm(BPM_STEP));
+  updateBpmControl($("#bpmValue").textContent);
   $("#metro").addEventListener("click", (event) => {
     metronomeOn = !metronomeOn;
     event.currentTarget.setAttribute("aria-pressed", String(metronomeOn));

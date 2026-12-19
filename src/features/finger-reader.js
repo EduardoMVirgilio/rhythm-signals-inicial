@@ -8,6 +8,9 @@ const ICON_PLAY =
 const ICON_STOP =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 
+const HIGH_TONE = 880;
+const LOW_TONE = 440;
+
 let audioContext = null;
 let metronomeOn = true;
 let timer = null;
@@ -28,57 +31,30 @@ function getAudioContext() {
   return audioContext;
 }
 
-function playHit(hand, downbeat) {
+function playTone(high, duration, volume) {
   const context = getAudioContext();
   const start = context.currentTime;
   const oscillator = context.createOscillator();
   const gain = context.createGain();
   oscillator.connect(gain);
   gain.connect(context.destination);
-  const mode = $("#sound").value;
+  const frequency = high ? HIGH_TONE : LOW_TONE;
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(frequency, start);
+  oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.7, start + duration);
+  gain.gain.setValueAtTime(volume, start);
+  gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+  oscillator.start(start);
+  oscillator.stop(start + duration);
+}
 
-  if (mode === "clave") {
-    const frequency = hand === 1 ? (downbeat ? 1150 : 980) : 640;
-    oscillator.type = "triangle";
-    oscillator.frequency.setValueAtTime(frequency, start);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.7, start + 0.04);
-    gain.gain.setValueAtTime(0.35, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.055);
-    oscillator.start(start);
-    oscillator.stop(start + 0.06);
-  } else if (mode === "conga") {
-    const frequency = hand === 1 ? 260 : 145;
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(frequency, start);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.55, start + 0.12);
-    gain.gain.setValueAtTime(0.45, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.14);
-    oscillator.start(start);
-    oscillator.stop(start + 0.15);
-  } else {
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(hand === 1 ? 880 : 520, start);
-    gain.gain.setValueAtTime(0.25, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.07);
-    oscillator.start(start);
-    oscillator.stop(start + 0.08);
-  }
+function playHit(hand) {
+  playTone(hand === 1, 0.07, 0.3);
 }
 
 function playMetronomeClick(firstBeat) {
   if (!metronomeOn) return;
-  const context = getAudioContext();
-  const start = context.currentTime;
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-  oscillator.type = "square";
-  oscillator.frequency.setValueAtTime(firstBeat ? 1500 : 1000, start);
-  gain.gain.setValueAtTime(0.05, start);
-  gain.gain.exponentialRampToValueAtTime(0.001, start + 0.025);
-  oscillator.connect(gain);
-  gain.connect(context.destination);
-  oscillator.start(start);
-  oscillator.stop(start + 0.03);
+  playTone(firstBeat, 0.025, 0.05);
 }
 
 function setPlaybackUI() {
@@ -148,15 +124,15 @@ function startLoop(id, getBeats, { sequenceHands = false } = {}) {
     if (subdivision === 0) playMetronomeClick(beat === 0);
     if (sequentialHands) {
       const pattern = hand === 1 ? h1[beat] : h2[beat];
-      if (pattern && pattern[subdivision]) playHit(hand, subdivision === 0);
+      if (pattern && pattern[subdivision]) playHit(hand);
     } else {
-      if (h1[beat][subdivision]) playHit(1, subdivision === 0);
-      if (h2 && h2[beat] && h2[beat][subdivision]) playHit(2, subdivision === 0);
+      if (h1[beat][subdivision]) playHit(1);
+      if (h2 && h2[beat] && h2[beat][subdivision]) playHit(2);
     }
     paint(id, beat, subdivision, sequentialHands ? hand : null);
 
     step = (step + 1) % (stepsPerHand * (sequentialHands ? 2 : 1));
-    next += 60000 / +$("#bpm").value / 4;
+    next += 60000 / +$("#bpmValue").textContent / 4;
     timer = setTimeout(tick, Math.max(0, next - performance.now()));
   };
   tick();
@@ -193,7 +169,12 @@ function renderRoutines() {
         (beats, index) => `
           <div class="beat">
             <span>Tiempo ${index + 1}</span>
-            <div class="hand" id="hand-${routine.id}-${hand}-${index}">${handSVG(beats)}</div>
+            <div class="hand" id="hand-${routine.id}-${hand}-${index}">${handSVG(
+              beats,
+              -1,
+              ACCENT,
+              hand === 2,
+            )}</div>
           </div>`,
       )
       .join("");
@@ -258,6 +239,7 @@ function paint(id, beat, subdivision, activeHand = null) {
           beats,
           index === beat ? subdivision : -1,
           INK,
+          true,
         );
       });
     }
@@ -274,7 +256,12 @@ function paintAll() {
     });
     if (routine.beats2) {
       routine.beats2.forEach((beats, index) => {
-        $(`#hand-${routine.id}-2-${index}`).innerHTML = handSVG(beats);
+        $(`#hand-${routine.id}-2-${index}`).innerHTML = handSVG(
+          beats,
+          -1,
+          ACCENT,
+          true,
+        );
       });
     }
   });
@@ -287,6 +274,8 @@ function renderLab() {
 
   $("#labTxt1").textContent = patternText(lab1);
   $("#labTxt2").textContent = patternText(lab2);
+  $("#labHand1").innerHTML = handSVG(lab1, -1, ACCENT);
+  $("#labHand2Svg").innerHTML = handSVG(lab2, -1, INK, true);
   $("#labHand2").hidden = !labTwoHands;
   $("#mode1").setAttribute("aria-pressed", String(!labTwoHands));
   $("#mode2").setAttribute("aria-pressed", String(labTwoHands));
@@ -294,10 +283,14 @@ function renderLab() {
   const pads = (pattern, hand) =>
     pattern
       .map(
-        (active, index) => `
-          <button type="button" class="pad" aria-pressed="${!!active}" aria-label="Mano ${hand}, ${FINGER[index]}: ${active ? "golpe activo" : "silencio"}" data-hand="${hand}" data-i="${index}">
-            <b>${SUB[index]}</b><small>${FINGER[index]}</small>
-          </button>`,
+        (active, index) => {
+          const finger =
+            FINGER[hand === 2 ? FINGER.length - 1 - index : index];
+          return `
+            <button type="button" class="pad" aria-pressed="${!!active}" aria-label="Mano ${hand}, ${finger}: ${active ? "golpe activo" : "silencio"}" data-hand="${hand}" data-i="${index}">
+              <b>${SUB[index]}</b><small>${finger}</small>
+            </button>`;
+        },
       )
       .join("");
 

@@ -31,8 +31,7 @@
   <meta name="twitter:description"
     content="Explorá 51 señas para improvisar en grupo y practicá lectura rítmica en 4/4 con audio interactivo." />
   <meta name="twitter:image" content="https://rhythm-signals-inicial.vercel.app/og-image.png" />
-  <meta name="twitter:image:alt"
-    content="Ritmo con Señas: guía visual para improvisar en grupo y practicar ritmo." />
+  <meta name="twitter:image:alt" content="Ritmo con Señas: guía visual para improvisar en grupo y practicar ritmo." />
 </head>
 
 <body>
@@ -41,8 +40,10 @@
     <div class="wrap">
       <span class="brand">Ritmo con Señas</span>
       <nav class="tabs" role="tablist" aria-label="Secciones">
-        <button class="tab" role="tab" data-tab="senas" id="t-senas" aria-controls="p-senas" aria-selected="true" tabindex="0">Señas</button>
-        <button class="tab" role="tab" data-tab="lectura" id="t-lectura" aria-controls="p-lectura" aria-selected="false" tabindex="-1">Lectura</button>
+        <button class="tab" role="tab" data-tab="senas" id="t-senas" aria-controls="p-senas" aria-selected="true"
+          tabindex="0">Señas</button>
+        <button class="tab" role="tab" data-tab="lectura" id="t-lectura" aria-controls="p-lectura" aria-selected="false"
+          tabindex="-1">Lectura</button>
       </nav>
 
       <div class="actions">
@@ -58,17 +59,27 @@
         </div>
 
         <div class="ctl" id="ctl-lectura" hidden>
-          <label class="bpm">BPM
-            <input id="bpm" type="range" min="50" max="140" value="85" aria-describedby="bpmDescription">
-            <output id="bpmOut" for="bpm" aria-live="polite">85</output>
-            <span id="bpmDescription" class="sr-only">Pulsos por minuto</span>
-          </label>
-          <select id="sound" class="field" aria-label="Sonido">
-            <option value="clave">Clave</option>
-            <option value="conga">Conga</option>
-            <option value="beep">Pulso</option>
-          </select>
-          <button id="metro" class="btn" type="button" aria-pressed="true"><i class="dot"></i>Metrónomo</button>
+          <div class="tempo-control" role="group" aria-label="Control de tempo" aria-describedby="bpmDescription">
+            <button id="bpmDown" class="btn bpm-step" type="button" aria-label="Reducir tempo en 1 BPM"
+              aria-controls="bpmOut">−</button>
+            <output id="bpmOut" class="tempo-readout" aria-live="polite" aria-atomic="true">
+              <span><span id="bpmValue">85</span> BPM</span>
+              <span id="bpmTempo" class="bpm-tempo">Andante</span>
+            </output>
+            <button id="bpmUp" class="btn bpm-step" type="button" aria-label="Aumentar tempo en 1 BPM"
+              aria-controls="bpmOut">+</button>
+          </div>
+          <span id="bpmDescription" class="sr-only">
+            Rango de 50 a 140 BPM, en pasos de 1 BPM. Mano 1 suena aguda y Mano 2 grave.
+          </span>
+          <button id="metro" class="btn" type="button" aria-pressed="true">
+            <svg class="metro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 20 10.2 5h3.6L17 20z" />
+              <path d="m12 8 3.5 4.5M5 20h14" />
+              <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
           <button id="stopBtn" class="btn primary" type="button" hidden>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <rect x="6" y="6" width="12" height="12" rx="2" />
@@ -116,7 +127,8 @@
       </section>
 
       <div id="guide"></div>
-      <div id="empty" class="empty" role="status" hidden><strong>No se encontraron señas</strong>Probá con un número (01, 24) o una
+      <div id="empty" class="empty" role="status" hidden><strong>No se encontraron señas</strong>Probá con un número
+        (01, 24) o una
         palabra (volumen, pulso, solo).</div>
     </div>
 
@@ -160,11 +172,17 @@
           <div class="lab-hands">
             <div class="lab-hand h1">
               <header>Mano 1 <span class="mono" id="labTxt1"></span></header>
-              <div class="steps4" id="labPads1"></div>
+              <div class="lab-controls">
+                <div class="hand lab-preview" id="labHand1"></div>
+                <div class="steps4" id="labPads1"></div>
+              </div>
             </div>
             <div class="lab-hand h2" id="labHand2">
               <header>Mano 2 <span class="mono" id="labTxt2"></span></header>
-              <div class="steps4" id="labPads2"></div>
+              <div class="lab-controls">
+                <div class="hand lab-preview" id="labHand2Svg"></div>
+                <div class="steps4" id="labPads2"></div>
+              </div>
             </div>
           </div>
         </div>

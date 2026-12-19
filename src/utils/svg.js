@@ -157,16 +157,17 @@ export function getSignSVG(num) {
   );
 }
 
-export function handSVG(pattern, step = -1, color = ACCENT) {
+export function handSVG(pattern, step = -1, color = ACCENT, reverse = false) {
   const xs = [26, 44, 62, 80],
     hs = [44, 48, 44, 38];
   let f = "";
   pattern.forEach((up, i) => {
+    const finger = reverse ? pattern.length - 1 - i : i;
     const lit = i === step,
       x = xs[i];
     if (up) {
-      const y = 62 - hs[i];
-      f += `<rect x="${x - 6}" y="${y}" width="12" height="${hs[i]}" rx="6" fill="${lit ? color : "#fff"}" stroke="${INK}" stroke-width="2"/>
+      const y = 62 - hs[finger];
+      f += `<rect x="${x - 6}" y="${y}" width="12" height="${hs[finger]}" rx="6" fill="${lit ? color : "#fff"}" stroke="${INK}" stroke-width="2"/>
             <circle cx="${x}" cy="${y + 5}" r="3" fill="${lit ? "#fff" : color}"/>`;
     } else {
       // dedo doblado; si el cursor pasa por acá, solo se resalta el contorno (silencio)

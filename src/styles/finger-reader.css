@@ -72,7 +72,21 @@
   color: var(--ink);
 }
 .lab-hand header span { font-size: 13px; font-weight: 500; color: var(--muted); }
-.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.lab-controls {
+  display: grid;
+  grid-template-columns: minmax(72px, 0.6fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: 12px;
+}
+.lab-preview {
+  width: 100%;
+  max-width: 110px;
+  justify-self: center;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--mist);
+}
+.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; min-width: 0; }
 .pad {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
@@ -90,6 +104,11 @@
 .pad[aria-pressed="true"] b, .pad[aria-pressed="true"] small { color: #fff; }
 .lab-hand.h2 .pad[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
 .pad.now { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+@media (max-width: 360px) {
+  .lab-controls { grid-template-columns: 1fr; gap: 8px; }
+  .lab-preview { max-width: 96px; }
+}
 
 .cell { display: flex; flex-direction: column; }
 .cell header { padding: 12px 16px 0; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.25; }

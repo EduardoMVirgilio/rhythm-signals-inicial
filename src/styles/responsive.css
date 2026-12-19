@@ -26,8 +26,6 @@
   .tab { flex: 1; padding-inline: 6px; }
   .actions { gap: 6px; }
   .ctl { width: 100%; }
-  .bpm { width: 100%; flex-wrap: wrap; }
-  .bpm input { flex: 1; min-width: 90px; }
   .legend { grid-template-columns: 1fr; }
   .steps4 { gap: 4px; }
   .pad { min-width: 0; padding-inline: 2px; }

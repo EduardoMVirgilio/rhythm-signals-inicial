@@ -22,8 +22,9 @@
 .btn.icon { width: 34px; padding: 0; }
 .btn svg { width: 14px; height: 14px; flex: none; }
 .btn.sm { height: 30px; padding: 0 10px; }
-.btn .dot { width: 7px; height: 7px; border-radius: 50%; background: #c4c8d0; }
-.btn[aria-pressed="true"] .dot { background: var(--accent); }
+.btn .metro-icon { width: 17px; height: 17px; flex: none; }
+.btn[aria-pressed="true"] .metro-icon { color: var(--accent-text); }
+.btn[aria-pressed="false"] .metro-icon { color: var(--muted); }
 
 .field {
   height: 34px;
@@ -45,20 +46,39 @@
   color: var(--muted);
 }
 .search input { width: 240px; padding-left: 32px; }
-.bpm {
+.tempo-control {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--muted);
+  gap: 6px;
 }
-.bpm input { width: 96px; height: 44px; accent-color: var(--ink); }
-.bpm output {
-  min-width: 2.2ch;
-  text-align: right;
+.bpm-step {
+  width: 40px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+.bpm-step:disabled {
+  background: var(--mist);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.tempo-readout {
+  display: flex;
+  min-width: 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   color: var(--ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bpm-tempo {
+  border-radius: 4px;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  color: var(--accent-text);
+  font-size: 11px;
 }
 
 .steps {

@@ -39,7 +39,7 @@ export const CELLS = [
     name: "GALOPA INVERTIDA",
     pattern: [1, 1, 1, 0],
     phon: "1 e y -",
-    use: "Corte clásico de entrada a un estribillo o acento de tambor chico en candombe y samba-reggae.",
+    use: "Corte clásico de entrada a un estribillo.",
   },
   {
     id: 7,
