@@ -36,6 +36,23 @@
   .lab-ctl { width: 100%; flex-wrap: wrap; }
   .seg { flex: 1; }
   .seg button { flex: 1; min-height: 44px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { min-width: 0; }
+  .cell .row {
+    flex-direction: column;
+  }
+  .cell .hand {
+    width: 100%;
+    max-width: 120px;
+  }
+  .cell .info {
+    width: 100%;
+  }
+  .cell .use,
+  .routine h3,
+  .routine header p {
+    overflow-wrap: anywhere;
+  }
   .routine header { align-items: flex-start; }
   .routine header .btn { max-width: 132px; white-space: normal; }
   .beats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
