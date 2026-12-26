@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" aria-hidden="true">
+  <defs>
+    <marker id="ah-50" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <ellipse cx="60" cy="24" rx="18" ry="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><circle cx="60" cy="24" r="5" fill="#0f172a"/><line x1="60" y1="58" x2="60" y2="39" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ah-50)"/>
+</svg>

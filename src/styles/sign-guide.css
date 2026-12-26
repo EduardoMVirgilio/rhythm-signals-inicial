@@ -23,7 +23,7 @@
   padding: 10px 12px 8px;
   background: var(--mist);
 }
-.sign-svg { width: 100%; max-width: 140px; height: 64px; }
+.sign-svg { display: block; width: 100%; max-width: 140px; height: 64px; object-fit: contain; }
 .sign figcaption { margin-top: 4px; text-align: center; font-size: 12px; color: var(--muted); }
 .sign .body {
   display: flex;

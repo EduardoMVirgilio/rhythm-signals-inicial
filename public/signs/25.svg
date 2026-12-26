@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" aria-hidden="true">
+  <defs>
+    <marker id="ah-25" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <path d="M46 56 L46 32 Q46 28 50 28 Q53 28 53 32 L53 40 M53 26 Q53 22 57 22 Q60 22 60 26 L60 39 M60 25 Q60 21 64 21 Q67 21 67 25 L67 39 M67 29 Q67 25 71 25 Q74 25 74 29 L74 56 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/><line x1="38" y1="16" x2="82" y2="16" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

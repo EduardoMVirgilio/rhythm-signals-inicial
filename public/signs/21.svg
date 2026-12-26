@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" aria-hidden="true">
+  <defs>
+    <marker id="ah-21" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <line x1="48" y1="18" x2="48" y2="54" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><line x1="72" y1="18" x2="72" y2="54" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><line x1="42" y1="36" x2="22" y2="36" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ah-21)"/><line x1="78" y1="36" x2="98" y2="36" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#ah-21)"/>
+</svg>
